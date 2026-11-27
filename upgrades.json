@@ -1,0 +1,63 @@
+{
+  "_comment": "Пример конфигурации. Структура: weapon -> tag -> список апгрейдов (см. README.md)",
+  "weapons": {
+    "fzbe:akm": {
+      "name": "AKM",
+      "preview": "assets/preview/fzbe_akm_base.png",
+      "tags": {
+        "dovetail": {
+          "label": "Боковая планка (ласточкин хвост)",
+          "previews": {
+            "dovetail": "assets/preview/fzbe_akm_dovetail.png",
+            "dovetail|receiver_rail": "assets/preview/fzbe_akm_dovetail_receiver.png"
+          }
+        },
+        "handguard_rail": {
+          "label": "Цевьё с планкой",
+          "previews": {
+            "handguard_rail": "assets/preview/fzbe_akm_hg_rail.png"
+          }
+        },
+        "dovetail_top": {
+          "label": "Верхняя крышка с планкой (Picatinny)",
+          "previews": {
+            "dovetail_top": "assets/preview/fzbe_akm_top_rail.png"
+          }
+        }
+      }
+    }
+  },
+
+  "upgrades": [
+    {
+      "id": "akm_dovetail",
+      "base": "fzbe:akm",
+      "result_gunid": "fzbe:akm_dovetail",
+      "add_tags": ["dovetail"],
+      "conflict_tags": ["dovetail_top"],
+      "requires_tags": [],
+      "cost_rub": 1500,
+      "description": "Установка боковой планки типа 'ласточкин хвост'"
+    },
+    {
+      "id": "akm_dovetail_receiver_rail",
+      "base": "fzbe:akm",
+      "result_gunid": "fzbe:akm_dovetail_receiver",
+      "add_tags": ["dovetail", "receiver_rail"],
+      "conflict_tags": [],
+      "requires_tags": ["dovetail"],
+      "cost_rub": 3200,
+      "description": "Планка на ствольной коробке поверх ласточкина хвоста"
+    },
+    {
+      "id": "akm_top_rail",
+      "base": "fzbe:akm",
+      "result_gunid": "fzbe:akm_toprail",
+      "add_tags": ["dovetail_top"],
+      "conflict_tags": ["receiver_rail"],
+      "requires_tags": [],
+      "cost_rub": 4100,
+      "description": "Верхняя крышка с планкой Picatinny (несовместима с планкой на коробке)"
+    }
+  ]
+}
